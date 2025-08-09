@@ -1,0 +1,4 @@
+city,state,population,pct_age_25_34,median_rent_1br,pct_commute_public_transit,pct_commute_walked,unemployment_rate_overall,pct_employed_comp_math,state_rpp_index,avg_temp_c_1991_2020,annual_precip_mm_1991_2020,museums,theatres,tech_hq_count,major_tech_presence_google,major_tech_presence_amazon,major_tech_presence_microsoft,major_tech_presence_meta,major_tech_presence_apple,usajobs_entry_level_postings,eventbrite_tech_events_year
+Seattle,WA,755081.0,,1837.0,,,,,,,,,,,,,,,,,
+Austin,TX,979700.0,,1584.0,,,,,,,,,,,,,,,,,
+New York,NY,8258035.0,,1667.0,,,,,,,,,,,,,,,,,
