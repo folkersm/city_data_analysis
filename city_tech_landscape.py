@@ -194,18 +194,17 @@ def build_dataset() -> pd.DataFrame:
     age = fetch_acs_age_25_34()
     transit = fetch_acs_transit_share()
     rent = fetch_acs_rent_1br()
-    comp_math = fetch_acs_computer_math_employed()
     rpp = fetch_bea_rpp_msa()
 
     # Merge on cbsa_code
-    dfs = [pop, age, transit, rent, comp_math]
+    dfs = [pop, age, transit, rent]
     out = dfs[0]
     for df in dfs[1:]:
         out = out.merge(df.drop(columns=["cbsa_name"]), on="cbsa_code", how="left")
     if not rpp.empty:
         out = out.merge(rpp[["cbsa_code", "rpp_index", "year"]], on="cbsa_code", how="left")
     # Derived: simple composite indicators
-    # Normalize select metrics for a rough score (higher better: transit, age 25-34 share, comp math share; lower better: rent)
+    # Normalize select metrics for a rough score (higher better: transit, age 25-34 share; lower better: rent)
     def normalize(series: pd.Series, invert: bool = False) -> pd.Series:
         s = series.copy()
         s = (s - s.min()) / (s.max() - s.min()) if s.max() != s.min() else 0
@@ -219,11 +218,9 @@ def build_dataset() -> pd.DataFrame:
         if "pct_age_25_34" in out else np.nan
     out["score_rent"] = normalize(out["median_rent_1br"], invert=True) \
         if "median_rent_1br" in out else np.nan
-    out["score_comp_math_share"] = normalize(out["comp_math_share_employed_pct"]) \
-        if "comp_math_share_employed_pct" in out else np.nan
 
     out["simple_opportunity_score"] = out[[
-        "score_transit", "score_young_adults", "score_rent", "score_comp_math_share"
+        "score_transit", "score_young_adults", "score_rent"
     ]].mean(axis=1, skipna=True)
 
     return out
